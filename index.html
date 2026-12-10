@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIEVALYS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:white;
+ font-family:Arial,sans-serif;
+}
+header{padding:25px 22px}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px}
+.sub{color:#9298a8;font-size:12px;margin-top:5px}
+nav{
+ display:flex;justify-content:space-around;
+ padding:18px 5px;border-bottom:1px solid #252936;
+ color:#a5aaba;
+}
+nav span:first-child{color:white}
+main{padding:22px}
+h2{font-size:23px}
+.cover{
+ height:270px;border-radius:25px;
+ background:linear-gradient(140deg,#292b65,#8b55d9,#101c38);
+ display:flex;align-items:center;justify-content:center;
+ font-size:75px;box-shadow:0 15px 40px #0008;
+}
+.info{text-align:center;margin:25px 0}
+.info h2{margin-bottom:8px}
+.info p{color:#9298a8}
+button{
+ border:0;border-radius:30px;padding:13px 22px;
+ background:#fff;color:#111;font-size:15px;
+}
+.controls{
+ display:flex;align-items:center;
+ justify-content:center;gap:25px;margin:25px;
+}
+.controls button{font-size:22px}
+#play{width:65px;height:65px;font-size:25px}
+input{width:100%;margin:15px 0}
+.upload{
+ display:block;text-align:center;
+ padding:15px;border:1px solid #42475a;
+ border-radius:15px;margin-top:20px;color:white;
+}
+.song{
+ padding:16px;background:#191d29;
+ border-radius:13px;margin-top:12px;
+}
+.small{color:#a5aaba;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CIEVALYS.</div>
+ <div class="sub">MUSIC EXPERIENCE</div>
+</header>
+<nav>
+ <span>Beranda</span>
+ <span>Musik</span>
+ <span>Perpustakaan</span>
+</nav>
+<main>
+ <p class="small">SELAMAT DATANG</p>
+ <h2>Musik untuk harimu.</h2>
+ <div class="cover">♫</div>
+ <div class="info">
+  <h2 id="title">Belum ada musik</h2>
+  <p id="artist">Pilih lagu dari perangkatmu</p>
+ </div>
+ <div class="controls">
+  <button onclick="audio.currentTime=0">↺</button>
+  <button id="play" onclick="toggle()">▶</button>
+  <button onclick="audio.currentTime=audio.duration||0">↪</button>
+ </div>
+ <input type="range" id="seek" value="0" min="0" max="100">
+ <label class="upload">
+  ＋ Pilih musik dari HP
+  <input type="file" id="file" accept="audio/*" hidden>
+ </label>
+ <div class="song">
+  <b>Perpustakaan musik</b>
+  <p class="small">Musik pilihanmu akan diputar di sini.</p>
+ </div>
+ <p class="small" style="text-align:center;margin-top:40px">
+  CIEVALYS © 2026<br>
+  Dikembangkan oleh ZID GANTENG
+ </p>
+</main>
+<audio id="audio"></audio>
+<script>
+const audio=document.getElementById('audio');
+const play=document.getElementById('play');
+const file=document.getElementById('file');
+const seek=document.getElementById('seek');
+
+function toggle(){
+ if(audio.paused){
+  audio.play();
+  play.textContent='Ⅱ';
+ }else{
+  audio.pause();
+  play.textContent='▶';
+ }
+}
+file.onchange=()=>{
+ const f=file.files[0];
+ if(!f)return;
+ audio.src=URL.createObjectURL(f);
+ document.getElementById('title').textContent=f.name;
+ document.getElementById('artist').textContent='Musik dari perangkat';
+ audio.play();
+ play.textContent='Ⅱ';
+};
+audio.ontimeupdate=()=>{
+ if(audio.duration){
+ seek.value=audio.currentTime/audio.duration*100;
+ }
+};
+seek.oninput=()=>{
+ if(audio.duration)audio.currentTime=seek.value/100*audio.duration;
+};
+audio.onended=()=>play.textContent='▶';
+</script>
+</body>
+</html>
